@@ -145,6 +145,16 @@ enum Page: String, CaseIterable, Identifiable {
     refreshDisk()
   }
 
+  /// Closing the window isn't enough for macOS to apply new access: the menu bar item keeps Unkeep running.
+  static func reopen() {
+    let configuration = NSWorkspace.OpenConfiguration()
+    configuration.createsNewApplicationInstance = true
+    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { app, error in
+      guard app != nil else { return NSLog("Unkeep could not reopen: \(String(describing: error))") }
+      Task { @MainActor in NSApp.terminate(nil) }
+    }
+  }
+
   static func openPrivacySettings() {
     NSWorkspace.shared.open(
       URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!)

@@ -102,17 +102,51 @@ private struct SidebarItem: View {
 }
 
 private struct AccessNotice: View {
+  /// System Settings lists the Applications folder first, so an app kept elsewhere looks missing there.
+  private let isInstalled = Bundle.main.bundlePath.hasPrefix("/Applications/")
+
   var body: some View {
-    HStack(spacing: 12) {
-      Image(systemName: "lock").foregroundStyle(Theme.accent).accessibilityHidden(true)
-      VStack(alignment: .leading, spacing: 2) {
-        Text("Unkeep can't see everything yet").font(.strong)
-        Text("Turn on Full Disk Access for Unkeep, then reopen it. Nothing leaves your Mac.")
-          .font(.small).foregroundStyle(Theme.muted)
+    HStack(alignment: .top, spacing: 12) {
+      Image(systemName: "lock").foregroundStyle(Theme.accent).padding(.top, 2).accessibilityHidden(true)
+      VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(isInstalled ? "Unkeep can't see everything yet" : "Move Unkeep to Applications first").font(.strong)
+          Text(
+            isInstalled
+              ? "macOS hides other apps' files until you allow it. Nothing leaves your Mac."
+              : "Quit Unkeep, drag it into your Applications folder, then open it from there."
+          ).font(.small).foregroundStyle(Theme.muted)
+        }
+        if isInstalled {
+          VStack(alignment: .leading, spacing: 5) {
+            step(1, "Choose Open Settings, then click **Full Disk Access**.")
+            step(2, "Turn on **Unkeep**. Not in the list? Choose Show in Finder and drag Unkeep into it.")
+            step(3, "Choose Reopen Unkeep. If this message stays, remove Unkeep from the list and add it again.")
+          }
+        }
       }
-      Spacer()
-      Button("Open Settings") { Store.openPrivacySettings() }.buttonStyle(QuietButton())
+      Spacer(minLength: 12)
+      VStack(alignment: .trailing, spacing: 8) {
+        if isInstalled { Button("Open Settings") { Store.openPrivacySettings() }.buttonStyle(PrimaryButton()) }
+        HStack(spacing: 8) {
+          Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
+          if isInstalled {
+            Button("Reopen Unkeep") { Store.reopen() }
+          } else {
+            Button("Quit") { NSApp.terminate(nil) }
+          }
+        }
+        .buttonStyle(QuietButton())
+      }
+      .fixedSize()
     }
-    .padding(.horizontal, 28).padding(.top, 36).padding(.bottom, 12).background(Theme.accent.opacity(0.08))
+    .padding(.horizontal, 28).padding(.top, 36).padding(.bottom, 14).background(Theme.accent.opacity(0.08))
+  }
+
+  private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 8) {
+      Text("\(number)").font(.number).foregroundStyle(Theme.accent)
+      Text(text).font(.small).fixedSize(horizontal: false, vertical: true)
+    }
   }
 }

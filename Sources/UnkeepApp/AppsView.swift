@@ -51,6 +51,8 @@ struct AppsView: View {
             .padding(.leading, 28).padding(.trailing, 14).padding(.bottom, 24)
           }
           .frame(width: 340)
+          // Back to the top when the order changes: a scroll view follows its first row, wherever sorting moves it.
+          .id("\(order.rawValue) \(store.appSizes.isEmpty)")
           if let chosen {
             AppDetail(app: chosen) { self.chosen = nil }.id(chosen.id)
           } else {

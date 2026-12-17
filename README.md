@@ -31,7 +31,7 @@ Requires macOS 15 or later and Xcode 16 or later.
 ./scripts/build-app.sh --install
 ```
 
-This installs Unkeep in Applications and links the `unkeep` command into `~/.local/bin`. Then turn on **Full Disk Access** for Unkeep in System Settings > Privacy & Security, and reopen it. Without it, macOS hides other apps' files.
+This installs Unkeep in Applications and links the `unkeep` command into `~/.local/bin`. Then turn on **Full Disk Access** for Unkeep in System Settings > Privacy & Security (add it with **+** if it isn't listed), then quit and reopen it. Without it, macOS hides other apps' files.
 
 Builds are signed for your Mac only, so macOS asks for that access again after each rebuild. To avoid that, set `UNKEEP_SIGN_IDENTITY` to the name of a code-signing certificate.
 
