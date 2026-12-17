@@ -1,0 +1,7 @@
+.build/
+dist/
+docs/
+data/
+.DS_Store
+# Licensed font: may not be in a public repository.
+Sources/UnkeepApp/Fonts/Timeless*

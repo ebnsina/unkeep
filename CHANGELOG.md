@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 (Dec 17, 2026)
+
+- Uninstall apps with everything they left behind.
+- Find leftovers from apps deleted earlier.
+- Clean developer files, caches, logs, installers and large files.
+- Review programs that start on their own.
+- Disk map, menu bar item and `unkeep` command.
+- Search apps by name or identifier, with Command-F.
+- About page with the version, privacy and the command's install step.

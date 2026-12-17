@@ -1,0 +1,28 @@
+# Unkeep
+
+> Unkeep is a free app for macOS 15 or later that uninstalls apps with every file they leave behind, finds leftovers from apps deleted earlier, and clears developer build folders and caches. No account, no tracking, no network connections.
+
+Everything is shown before it is removed, with its size and the reason it matched. Apps, leftovers and personal files go to the Trash. Caches and build folders are deleted permanently because tools make them again. Uncertain matches are never selected, and Docker volumes are never offered for cleanup.
+
+It finds build folders from Node.js, Rust, Swift, Gradle, Maven, Flutter, PHP, Python, Elixir, Zig and Terraform projects, and caches from npm, pnpm, Yarn, Bun, Deno, Cargo, Go, Homebrew, pip, uv, Xcode, simulators and Docker.
+
+## Command line
+
+Turn the command on in the app: About, then Copy Install Command. Commands only show what they found unless noted.
+
+- `unkeep apps`: list installed apps by size
+- `unkeep uninstall "Google Chrome"`: show an app's files, then ask before removing
+- `unkeep leftovers`: files from apps already deleted
+- `unkeep dev`: build folders, package caches and Docker
+- `unkeep general`: app caches, logs, installers and large files
+- `unkeep startup`: programs that start on their own
+- `unkeep disk ~/Library`: what takes up space in a folder
+- Options: `--clean` removes the selected items after asking, `--all` selects every item, `--yes` skips the question
+
+## Links
+
+- [Website](https://ebnsina.github.io/unkeep/): features, install steps and questions
+- [About](https://ebnsina.github.io/unkeep/about.html): the name, the maker and privacy
+- [Download](https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg): the latest version
+- [Source code](https://github.com/ebnsina/unkeep)
+- [What's new](https://github.com/ebnsina/unkeep/blob/main/CHANGELOG.md)

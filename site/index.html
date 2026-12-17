@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Unkeep: uninstall Mac apps completely, free</title>
+		<meta name="description" content="Unkeep is a free Mac app that uninstalls apps with everything they leave behind and clears developer caches. No account, no tracking." />
+		<link rel="canonical" href="https://ebnsina.github.io/unkeep/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Unkeep" />
+		<meta property="og:title" content="Unkeep: uninstall Mac apps completely, free" />
+		<meta property="og:description" content="Unkeep is a free Mac app that uninstalls apps with everything they leave behind and clears developer caches. No account, no tracking." />
+		<meta property="og:url" content="https://ebnsina.github.io/unkeep/" />
+		<meta property="og:image" content="https://ebnsina.github.io/unkeep/img/og.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12" />
+		<link rel="icon" href="icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="icon.png" />
+		<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="style.css" />
+		<script>
+			// Before anything is drawn, so a saved theme never flashes.
+			try {
+				const t = localStorage.getItem('unkeep-theme');
+				if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
+		<script src="script.js" defer></script>
+		<script type="application/ld+json">
+[
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		"name": "Unkeep",
+		"applicationCategory": "UtilitiesApplication",
+		"operatingSystem": "macOS 15 or later",
+		"description": "Unkeep is a free Mac app that uninstalls apps with everything they leave behind and clears developer caches. No account, no tracking.",
+		"url": "https://ebnsina.github.io/unkeep/",
+		"downloadUrl": "https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		},
+		"author": {
+			"@type": "Person",
+			"name": "Ebn Sina"
+		}
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "What does dragging an app to the Trash leave behind?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Its data, caches, settings, startup items and helper programs. They live in your Library folders, not inside the app, so macOS doesn’t remove them. Unkeep finds them and moves them to the Trash with the app."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can I get something back?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Apps, leftovers and your own files go to the Trash, so yes, until you empty it. Caches and build folders are deleted right away, because your tools make them again."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Could it delete something important?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "You see the full list first, and anything uncertain is left unselected. A final check also refuses system files, personal folders, passwords, mail and photos."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Will it break my projects?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "No. Deleting node_modules or target means the next install or build takes longer. Your code isn’t touched, and folders saved in Git are never selected for you."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Does it delete my Docker databases?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "No. Docker volumes are never offered for cleanup. If you uninstall Docker, its data stays unselected, with a warning."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Why does it ask for Full Disk Access?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "macOS hides other apps’ files until you allow it. Without it, Unkeep misses some leftovers. Nothing it reads leaves your Mac."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Why does macOS say it can’t check the app?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Unkeep isn’t registered with Apple’s paid developer program, so macOS asks you to allow it once. Open System Settings, choose Privacy & Security, scroll down and choose Open Anyway."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Is Unkeep free?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes, all of it. There is nothing to buy and no account to make."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Which Macs does it run on?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Any Mac with macOS 15 or later, with Apple silicon or Intel."
+				}
+			}
+		]
+	}
+]
+		</script>
+	</head>
+	<body>
+		<svg style="display: none">
+			<symbol id="tick" viewBox="0 0 24 24"><path d="M5 14L8.5 17.5L19 6.5"/></symbol>
+			<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4V20M20 12H4"/></symbol>
+			<symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></symbol>
+			<symbol id="sun" viewBox="0 0 24 24"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></symbol>
+			<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5C9.5 8.11929 10.6193 7 12 7C13.3807 7 14.5 8.11929 14.5 9.5C14.5 10.3569 14.0689 11.1131 13.4117 11.5636C12.7283 12.0319 12 12.6716 12 13.5"/><path d="M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z"/></symbol>
+			<symbol id="menu-i" viewBox="0 0 24 24"><path d="M4 5L20 5"/><path d="M4 12L20 12"/><path d="M4 19L20 19"/></symbol>
+			<symbol id="down" viewBox="0 0 24 24"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z"/><path d="M5.00006 21H19.0001"/></symbol>
+			<symbol id="term" viewBox="0 0 24 24"><path d="M7.5 7.5L8.72654 8.55719C9.24218 9.00163 9.5 9.22386 9.5 9.5C9.5 9.77614 9.24218 9.99836 8.72654 10.4428L7.5 11.5"/><path d="M11.5 12.5H15.5"/><path d="M12 21C15.7497 21 17.6246 21 18.9389 20.0451C19.3634 19.7367 19.7367 19.3634 20.0451 18.9389C21 17.6246 21 15.7497 21 12C21 8.25027 21 6.3754 20.0451 5.06107C19.7367 4.6366 19.3634 4.26331 18.9389 3.95491C17.6246 3 15.7497 3 12 3C8.25027 3 6.3754 3 5.06107 3.95491C4.6366 4.26331 4.26331 4.6366 3.95491 5.06107C3 6.3754 3 8.25027 3 12C3 15.7497 3 17.6246 3.95491 18.9389C4.26331 19.3634 4.6366 19.7367 5.06107 20.0451C6.3754 21 8.25027 21 12 21Z"/></symbol>
+			<symbol id="laptop" viewBox="0 0 24 24"><path d="M20.4999 16.5V8.5C20.4999 6.14298 20.4999 4.96447 19.7676 4.23223C19.0354 3.5 17.8569 3.5 15.4999 3.5H8.49988C6.14286 3.5 4.96434 3.5 4.23211 4.23223C3.49988 4.96447 3.49988 6.14298 3.49988 8.5V16.5"/><path d="M21.9841 20.5H2.01567C1.63273 20.5 1.38367 20.1088 1.55493 19.7764L3.49988 16.5H20.4999L22.4448 19.7764C22.6161 20.1088 22.367 20.5 21.9841 20.5Z"/></symbol>
+			<symbol id="shield" viewBox="0 0 24 24"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z"/></symbol>
+			<symbol id="two-sheets" viewBox="0 0 24 24"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></symbol>
+			<symbol id="box" viewBox="0 0 24 24"><path d="M3 7.5L12 2.5L21 7.5V16.5L12 21.5L3 16.5V7.5Z"/><path d="M3 7.5L12 12.5L21 7.5M12 12.5V21.5M7.5 5L16.5 10"/></symbol>
+			<symbol id="grid" viewBox="0 0 24 24"><path d="M3.5 3.5H10V10H3.5ZM14 3.5H20.5V10H14ZM3.5 14H10V20.5H3.5ZM14 14H20.5V20.5H14Z"/></symbol>
+			<symbol id="hammer" viewBox="0 0 24 24"><path d="M13 8L4.2 16.8C3.3 17.7 3.3 19.1 4.2 20C5.1 20.9 6.5 20.9 7.4 20L16.2 11.2"/><path d="M11 5.5C13.5 3 16.5 3 18.5 5L19 8L21.5 10.5L18 14L11 7Z"/></symbol>
+			<symbol id="power" viewBox="0 0 24 24"><path d="M12 3V11"/><path d="M7 5.8C4.6 7.4 3 10 3 13C3 17.4 7 21 12 21C17 21 21 17.4 21 13C21 10 19.4 7.4 17 5.8"/></symbol>
+			<symbol id="map" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM12 4V20M12 11H21M16.5 11V20"/></symbol>
+			<symbol id="phone" viewBox="0 0 24 24"><path d="M7 2.5H17V21.5H7ZM11 18.5H13"/></symbol>
+		</svg>
+
+		<a class="skip" href="#main">Skip to content</a>
+
+		<header class="head">
+			<div class="bar">
+				<a class="brand" href="#top"><img src="icon.svg" alt="" width="26" height="26" /> Unkeep</a>
+				<nav class="nav" aria-label="Main"><a href="#try">Try it</a><a href="#app">The app</a><a href="#for">Who it’s for</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+				<a class="cta small" href="https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg">Download</a>
+				<button type="button" class="menu-open" popovertarget="menu" aria-label="Menu"><svg class="i"><use href="#menu-i" /></svg></button>
+			</div>
+		</header>
+		<nav class="menu" id="menu" popover aria-label="Menu"><a href="#try">Try it</a><a href="#app">The app</a><a href="#for">Who it’s for</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+
+		<main id="main" tabindex="-1">
+			<section class="hero" id="top" aria-labelledby="hero-title">
+				<div class="stage">
+					<div class="wrap hero-text">
+						<h1 id="hero-title"><span class="word" style="--i: 0">Delete</span> <span class="word" style="--i: 1">the</span> <span class="word" style="--i: 2">app.</span> <span class="light"><span class="word" style="--i: 3">And</span> <span class="word" style="--i: 4">what</span> <span class="word" style="--i: 5">it</span> <span class="word" style="--i: 6">left.</span></span></h1>
+						<p class="lede">Unkeep is a free Mac app that uninstalls apps with every file they leave behind, then clears the build folders and caches your developer tools forgot.</p>
+						<div class="actions">
+							<a class="cta big" href="https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg"><svg class="i"><use href="#down" /></svg> Download for Mac</a>
+							<span class="soon">macOS 15 or later. No account.</span>
+						</div>
+					</div>
+				</div>
+				<div class="wrap">
+					<div class="hero-window">
+						<img class="on-light" src="img/apps-light.webp" width="2240" height="1440" alt="Unkeep showing Google Chrome with its data, caches and settings, ready to uninstall." />
+						<img class="on-dark" src="img/apps-dark.webp" width="2240" height="1440" loading="lazy" alt="Unkeep showing Google Chrome with its data, caches and settings, ready to uninstall." />
+					</div>
+				</div>
+			</section>
+
+			<section class="band" id="try" aria-labelledby="try-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#term" /></svg> Try it</span>
+						<h2 id="try-title">Pick an app. <span class="light">See what stays.</span></h2>
+						<p class="lede">Choose one below to see what dragging it to the Trash leaves on your Mac.</p>
+					</header>
+					<form class="try guides" id="builder">
+						<fieldset class="kinds">
+							<legend class="hidden">App to remove</legend>
+							<label><input type="radio" name="app" value="chrome" data-command="Google Chrome" checked /><svg class="i logo" viewBox="0 0 24 24" style="--brand: light-dark(#1a73e8, #6ea8fe)"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg><span>Chrome</span></label><label><input type="radio" name="app" value="code" data-command="Visual Studio Code" /><svg class="i logo" viewBox="0 0 24 24" style="--brand: light-dark(#0078b8, #3ea8e5)"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg><span>VS Code</span></label><label><input type="radio" name="app" value="docker" data-command="Docker" /><svg class="i logo" viewBox="0 0 24 24" style="--brand: light-dark(#1d63ed, #6ea0ff)"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg><span>Docker</span></label><label><input type="radio" name="app" value="brave" data-command="Brave Browser" /><svg class="i logo" viewBox="0 0 24 24" style="--brand: light-dark(#d9400f, #ff7a4d)"><path d="M15.68 0l2.096 2.38s1.84-.512 2.709.358c.868.87 1.584 1.638 1.584 1.638l-.562 1.381.715 2.047s-2.104 7.98-2.35 8.955c-.486 1.919-.818 2.66-2.198 3.633-1.38.972-3.884 2.66-4.293 2.916-.409.256-.92.692-1.38.692-.46 0-.97-.436-1.38-.692a185.796 185.796 0 01-4.293-2.916c-1.38-.973-1.712-1.714-2.197-3.633-.247-.975-2.351-8.955-2.351-8.955l.715-2.047-.562-1.381s.716-.768 1.585-1.638c.868-.87 2.708-.358 2.708-.358L8.321 0h7.36zm-3.679 14.936c-.14 0-1.038.317-1.758.69-.72.373-1.242.637-1.409.742-.167.104-.065.301.087.409.152.107 2.194 1.69 2.393 1.866.198.175.489.464.687.464.198 0 .49-.29.688-.464.198-.175 2.24-1.759 2.392-1.866.152-.108.254-.305.087-.41-.167-.104-.689-.368-1.41-.741-.72-.373-1.617-.69-1.757-.69zm0-11.278s-.409.001-1.022.206-1.278.46-1.584.46c-.307 0-2.581-.434-2.581-.434S4.119 7.152 4.119 7.849c0 .697.339.881.68 1.243l2.02 2.149c.192.203.59.511.356 1.066-.235.555-.58 1.26-.196 1.977.384.716 1.042 1.194 1.464 1.115.421-.08 1.412-.598 1.776-.834.364-.237 1.518-1.19 1.518-1.554 0-.365-1.193-1.02-1.413-1.168-.22-.15-1.226-.725-1.247-.95-.02-.227-.012-.293.284-.851.297-.559.831-1.304.742-1.8-.089-.495-.95-.753-1.565-.986-.615-.232-1.799-.671-1.947-.74-.148-.068-.11-.133.339-.175.448-.043 1.719-.212 2.292-.052.573.16 1.552.403 1.632.532.079.13.149.134.067.579-.081.445-.5 2.581-.541 2.96-.04.38-.12.63.288.724.409.094 1.097.256 1.333.256s.924-.162 1.333-.256c.408-.093.329-.344.288-.723-.04-.38-.46-2.516-.541-2.961-.082-.445-.012-.45.067-.579.08-.129 1.059-.372 1.632-.532.573-.16 1.845.009 2.292.052.449.042.487.107.339.175-.148.069-1.332.508-1.947.74-.615.233-1.476.49-1.565.986-.09.496.445 1.241.742 1.8.297.558.304.624.284.85-.02.226-1.026.802-1.247.95-.22.15-1.413.804-1.413 1.169 0 .364 1.154 1.317 1.518 1.554.364.236 1.355.755 1.776.834.422.079 1.08-.4 1.464-1.115.384-.716.039-1.422-.195-1.977-.235-.555.163-.863.355-1.066l2.02-2.149c.341-.362.68-.546.68-1.243 0-.697-2.695-3.96-2.695-3.96s-2.274.436-2.58.436c-.307 0-.972-.256-1.585-.461-.613-.205-1.022-.206-1.022-.206z"/></svg><span>Brave</span></label><label><input type="radio" name="app" value="warp" data-command="Cloudflare WARP" /><svg class="i logo" viewBox="0 0 24 24" style="--brand: light-dark(#c2560a, #f6a04b)"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg><span>WARP</span></label>
+						</fieldset>
+						<div class="found" data-for="chrome">
+							<div class="sum"><p>Google Chrome <strong>1.59 GB</strong></p><p class="stays">Dragged to the Trash <strong>5.37 GB left behind</strong></p></div>
+							<ul><li><span>Profile and app data</span><b>3.14 GB</b></li><li><span>Caches</span><b>2.13 GB</b></li><li><span>Temporary files</span><b>104 MB</b></li><li><span>Crash reports and settings</span><b>832 KB</b></li></ul>
+							<p class="why" hidden>Removes the app and the 5.37 GB that dragging it to the Trash would leave.</p>
+						</div>
+						<div class="found" data-for="code" hidden>
+							<div class="sum"><p>Visual Studio Code <strong>1.54 GB</strong></p><p class="stays">Dragged to the Trash <strong>726 MB left behind</strong></p></div>
+							<ul><li><span>Settings, extensions’ data and history</span><b>722 MB</b></li><li><span>Caches and temporary files</span><b>4 MB</b></li><li><span>Preferences and recent files</span><b>12 KB</b></li><li><span>The code command, now pointing nowhere</span><b>1 link</b></li></ul>
+							<p class="why" hidden>Removes the app, its 726 MB of files and the broken code command.</p>
+						</div>
+						<div class="found" data-for="docker" hidden>
+							<div class="sum"><p>Docker <strong>2.34 GB</strong></p><p class="stays">Dragged to the Trash <strong>50.3 GB left behind</strong></p></div>
+							<ul><li><span>Images, containers and volumes</span><b>50.3 GB</b></li><li><span>A helper that runs as administrator</span><b>1.7 MB</b></li><li><span>Its startup item</span><b>4 KB</b></li><li><span>docker, kubectl and 4 more commands</span><b>6 links</b></li></ul>
+							<p class="why" hidden>Removes the app, helper and commands. Your volumes stay unless you select them: they can hold databases.</p>
+						</div>
+						<div class="found" data-for="brave" hidden>
+							<div class="sum"><p>Brave Browser <strong>649 MB</strong></p><p class="stays">Dragged to the Trash <strong>3.21 GB left behind</strong></p></div>
+							<ul><li><span>Profile and app data</span><b>1.55 GB</b></li><li><span>Caches</span><b>1.6 GB</b></li><li><span>Temporary files</span><b>62 MB</b></li><li><span>Crash report and settings</span><b>45 KB</b></li></ul>
+							<p class="why" hidden>Removes the app and 3.21 GB, five times the size of the app itself.</p>
+						</div>
+						<div class="found" data-for="warp" hidden>
+							<div class="sum"><p>Cloudflare WARP <strong>527 MB</strong></p><p class="stays">Dragged to the Trash <strong>1.5 MB left behind</strong></p></div>
+							<ul><li><span>2 programs that start with your Mac</span><b>8 KB</b></li><li><span>4 commands, now pointing nowhere</span><b>4 links</b></li><li><span>App data, caches and settings</span><b>1.1 MB</b></li><li><span>Installer records</span><b>385 KB</b></li></ul>
+							<p class="why" hidden>Small, but two startup items would keep trying to open an app that’s gone. Unkeep removes them too.</p>
+						</div>
+						<div class="made">
+							<output><code id="command">unkeep uninstall 'Google Chrome'</code><span id="plain">Removes the app and the 5.37 GB that dragging it to the Trash would leave.</span></output>
+							<button type="button" class="cta" id="copy"><svg class="i"><use href="#two-sheets" /></svg> <span aria-live="polite">Copy</span></button>
+						</div>
+					</form>
+					<p class="after">Measured on one Mac in daily use. Yours will differ. To turn on the <code>unkeep</code> command, open About in the app and choose Copy Install Command.</p>
+				</div>
+			</section>
+
+			<section class="band tint" id="app" aria-labelledby="app-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#grid" /></svg> The app</span>
+						<h2 id="app-title">See it all first. <span class="light">Then let it go.</span></h2>
+						<p class="lede">Nothing is removed until you’ve seen it, with its size and the reason it’s there.</p>
+					</header>
+					<div class="tour">
+						<div class="tabs" role="tablist" aria-labelledby="app-title">
+							<a href="#app-apps" role="tab" id="app-apps-tab" aria-controls="app-apps"><svg class="i"><use href="#grid" /></svg> Apps</a>
+							<a href="#app-leftovers" role="tab" id="app-leftovers-tab" aria-controls="app-leftovers"><svg class="i"><use href="#box" /></svg> Leftovers</a>
+							<a href="#app-developer" role="tab" id="app-developer-tab" aria-controls="app-developer"><svg class="i"><use href="#hammer" /></svg> Developer</a>
+							<a href="#app-startup" role="tab" id="app-startup-tab" aria-controls="app-startup"><svg class="i"><use href="#power" /></svg> Startup</a>
+							<a href="#app-disk" role="tab" id="app-disk-tab" aria-controls="app-disk"><svg class="i"><use href="#map" /></svg> Disk map</a>
+						</div>
+						<div class="panel" role="tabpanel" id="app-apps" aria-labelledby="app-apps-tab">
+							<div class="say"><h3>The app, and everything it left</h3><p>Choose an app and see each file it stored on your Mac, with its size and why it matched.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Data, caches and settings</li><li><svg class="i"><use href="#tick" /></svg>Startup items and helpers</li><li><svg class="i"><use href="#tick" /></svg>Commands and Homebrew records</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/apps-light.webp" width="2240" height="1440" loading="lazy" alt="The Apps page: Google Chrome selected, with its data, caches and settings listed and their sizes." /><img class="on-dark" src="img/apps-dark.webp" width="2240" height="1440" loading="lazy" alt="The Apps page: Google Chrome selected, with its data, caches and settings listed and their sizes." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-leftovers" aria-labelledby="app-leftovers-tab">
+							<div class="say"><h3>Apps you deleted long ago</h3><p>Files whose app is already gone, grouped by app. You decide what goes.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Grouped by the app that made them</li><li><svg class="i"><use href="#tick" /></svg>Nothing is selected for you</li><li><svg class="i"><use href="#tick" /></svg>A warning when it isn’t certain</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/leftovers-light.webp" width="2240" height="1440" loading="lazy" alt="The Leftovers page: files from deleted apps such as UTM, Bear and TickTick." /><img class="on-dark" src="img/leftovers-dark.webp" width="2240" height="1440" loading="lazy" alt="The Leftovers page: files from deleted apps such as UTM, Bear and TickTick." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-developer" aria-labelledby="app-developer-tab">
+							<div class="say"><h3>Build folders you forgot about</h3><p>Every node_modules and Rust target in your projects, plus the caches your tools keep.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Projects idle for 30 days are selected</li><li><svg class="i"><use href="#tick" /></svg>Uncommitted work is flagged and stays</li><li><svg class="i"><use href="#tick" /></svg>Docker volumes are never offered</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/developer-light.webp" width="2240" height="1440" loading="lazy" alt="The Developer page: project build folders and tool caches with their sizes." /><img class="on-dark" src="img/developer-dark.webp" width="2240" height="1440" loading="lazy" alt="The Developer page: project build folders and tool caches with their sizes." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-startup" aria-labelledby="app-startup-tab">
+							<div class="say"><h3>What starts without asking</h3><p>Programs that run when you sign in or when the Mac starts, with broken ones first.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Finds items whose program is gone</li><li><svg class="i"><use href="#tick" /></svg>Shows which app each one is for</li><li><svg class="i"><use href="#tick" /></svg>Stops it and moves it to the Trash</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/startup-light.webp" width="2240" height="1440" loading="lazy" alt="The Startup page: one broken item first, then the programs that start at sign-in." /><img class="on-dark" src="img/startup-dark.webp" width="2240" height="1440" loading="lazy" alt="The Startup page: one broken item first, then the programs that start at sign-in." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-disk" aria-labelledby="app-disk-tab">
+							<div class="say"><h3>See where the space went</h3><p>Your folders, drawn by size. Click one to go inside it.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>The biggest things look biggest</li><li><svg class="i"><use href="#tick" /></svg>Show any item in Finder</li><li><svg class="i"><use href="#tick" /></svg>Move it to the Trash from the map</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/disk-light.webp" width="2240" height="1440" loading="lazy" alt="The Disk map: folders drawn as tiles sized by the space they take." /><img class="on-dark" src="img/disk-dark.webp" width="2240" height="1440" loading="lazy" alt="The Disk map: folders drawn as tiles sized by the space they take." /></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="band" id="for" aria-labelledby="for-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#laptop" /></svg> Who it’s for</span>
+						<h2 id="for-title">For Macs that build things <span class="light">and try things.</span></h2>
+						<p class="lede">Your tools save everything to be fast next time. Most of it is for projects you’ve finished.</p>
+					</header>
+					<ul class="cards">
+						<li class="card" style="--tone: var(--t-blue)">
+							<h3><span class="box"><svg class="i"><use href="#hammer" /></svg></span>JavaScript</h3>
+							<p>A node_modules in every folder.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>npm, pnpm, Yarn, Bun and Deno</li><li><svg class="i"><use href="#tick" /></svg>Next.js and SvelteKit builds</li><li><svg class="i"><use href="#tick" /></svg>Test browsers and npx tools</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-amber)">
+							<h3><span class="box"><svg class="i"><use href="#term" /></svg></span>Rust and Go</h3>
+							<p>Compilers that never clean up.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>target folders and Cargo sources</li><li><svg class="i"><use href="#tick" /></svg>Go build and module caches</li><li><svg class="i"><use href="#tick" /></svg>Old Rust toolchains</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-violet)">
+							<h3><span class="box"><svg class="i"><use href="#phone" /></svg></span>Apple and mobile</h3>
+							<p>Simulators add up quickly.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Xcode builds and device files</li><li><svg class="i"><use href="#tick" /></svg>Simulators, one by one</li><li><svg class="i"><use href="#tick" /></svg>Gradle, CocoaPods and Flutter</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-emerald)">
+							<h3><span class="box"><svg class="i"><use href="#grid" /></svg></span>App collectors</h3>
+							<p>You try everything once.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Uninstall with nothing left</li><li><svg class="i"><use href="#tick" /></svg>Files from apps long gone</li><li><svg class="i"><use href="#tick" /></svg>Sort by last used</li></ul>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="band tint" id="install" aria-labelledby="install-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#down" /></svg> Install</span>
+						<h2 id="install-title">Three steps, <span class="light">and you’re set.</span></h2>
+					</header>
+					<ol class="steps">
+						<li><h3>Drag it to Applications</h3><p>Download Unkeep, open the file, then drag the icon onto the Applications folder next to it.</p></li>
+						<li><h3>Open it and allow it once</h3><p>If macOS can’t check the app, go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p></li>
+						<li><h3>Turn on Full Disk Access</h3><p>Choose Open Settings in Unkeep and turn it on, so it can find every leftover. Then reopen the app.</p></li>
+					</ol>
+				</div>
+			</section>
+
+			<section class="band" id="free" aria-labelledby="free-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#shield" /></svg> Price</span>
+						<h2 id="free-title">Free, <span class="light">and light on your Mac.</span></h2>
+						<p class="lede">No trial, no paid version, no account.</p>
+					</header>
+					<div class="bill">
+						<div>
+							<h3>What you pay</h3>
+							<p class="price"><strong>$0</strong></p>
+							<p>Everything is included:</p>
+							<ul class="ticks two"><li><svg class="i"><use href="#tick" /></svg>Complete uninstall</li><li><svg class="i"><use href="#tick" /></svg>Leftovers finder</li><li><svg class="i"><use href="#tick" /></svg>Developer cleanup</li><li><svg class="i"><use href="#tick" /></svg>Startup items</li><li><svg class="i"><use href="#tick" /></svg>Disk map</li><li><svg class="i"><use href="#tick" /></svg>Caches, logs and large files</li><li><svg class="i"><use href="#tick" /></svg>Free space in the menu bar</li><li><svg class="i"><use href="#tick" /></svg>The unkeep command</li></ul>
+						</div>
+						<div>
+							<h3>What it costs your Mac</h3>
+							<div class="numbers">
+								<p>Download <strong>1.5 MB</strong></p>
+								<p>Memory, window open <strong>58 MB</strong></p>
+								<p>Measuring a 7 GB folder <strong>1.6 s</strong></p>
+							</div>
+							<p class="fine">Measured on an Apple silicon Mac with macOS 27.3. The same folder takes 10.1 seconds with macOS’s own du command.</p>
+						</div>
+						<div class="always">
+							<h3>Always</h3>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>No network connections</li><li><svg class="i"><use href="#tick" /></svg>No tracking</li><li><svg class="i"><use href="#tick" /></svg>No ads</li><li><svg class="i"><use href="#tick" /></svg>Source code on GitHub</li></ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="band tint" id="faq" aria-labelledby="faq-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#help" /></svg> Questions</span>
+						<h2 id="faq-title">Before you <span class="light">download.</span></h2>
+					</header>
+					<div class="faq">
+						<details><summary>What does dragging an app to the Trash leave behind? <svg class="i"><use href="#plus" /></svg></summary><p>Its data, caches, settings, startup items and helper programs. They live in your Library folders, not inside the app, so macOS doesn’t remove them. Unkeep finds them and moves them to the Trash with the app.</p></details>
+						<details><summary>Can I get something back? <svg class="i"><use href="#plus" /></svg></summary><p>Apps, leftovers and your own files go to the Trash, so yes, until you empty it. Caches and build folders are deleted right away, because your tools make them again.</p></details>
+						<details><summary>Could it delete something important? <svg class="i"><use href="#plus" /></svg></summary><p>You see the full list first, and anything uncertain is left unselected. A final check also refuses system files, personal folders, passwords, mail and photos.</p></details>
+						<details><summary>Will it break my projects? <svg class="i"><use href="#plus" /></svg></summary><p>No. Deleting node_modules or target means the next install or build takes longer. Your code isn’t touched, and folders saved in Git are never selected for you.</p></details>
+						<details><summary>Does it delete my Docker databases? <svg class="i"><use href="#plus" /></svg></summary><p>No. Docker volumes are never offered for cleanup. If you uninstall Docker, its data stays unselected, with a warning.</p></details>
+						<details><summary>Why does it ask for Full Disk Access? <svg class="i"><use href="#plus" /></svg></summary><p>macOS hides other apps’ files until you allow it. Without it, Unkeep misses some leftovers. Nothing it reads leaves your Mac.</p></details>
+						<details><summary>Why does macOS say it can’t check the app? <svg class="i"><use href="#plus" /></svg></summary><p>Unkeep isn’t registered with Apple’s paid developer program, so macOS asks you to allow it once. Open System Settings, choose Privacy &amp; Security, scroll down and choose Open Anyway.</p></details>
+						<details><summary>Is Unkeep free? <svg class="i"><use href="#plus" /></svg></summary><p>Yes, all of it. There is nothing to buy and no account to make.</p></details>
+						<details><summary>Which Macs does it run on? <svg class="i"><use href="#plus" /></svg></summary><p>Any Mac with macOS 15 or later, with Apple silicon or Intel.</p></details>
+					</div>
+				</div>
+			</section>
+
+			<section class="band" id="start" aria-labelledby="start-title">
+				<div class="wrap">
+					<div class="guides"><div class="closing">
+						<div class="closing-words">
+							<h2 id="start-title">Get your space back. <span class="light">Keep your work.</span></h2>
+							<p class="lede">Start with the last app you stopped using, and see what it has been holding on to.</p>
+							<a class="cta big" href="https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg"><svg class="i"><use href="#down" /></svg> Download for Mac</a>
+						</div>
+						<ol class="chat" aria-label="An uninstall in Terminal, as a chat">
+							<li class="me"><span class="avatar" role="img" aria-label="You:"><svg class="i"><use href="#term" /></svg></span><p><code>unkeep uninstall 'Google Chrome'</code></p></li>
+							<li><img src="icon.svg" alt="Unkeep:" width="32" height="32" /><p>Move Google Chrome and 4 leftovers to the Trash?</p></li>
+							<li class="me"><span class="avatar" role="img" aria-label="You:"><svg class="i"><use href="#term" /></svg></span><p><code>y</code></p></li>
+							<li><img src="icon.svg" alt="Unkeep:" width="32" height="32" /><p>Removed 5 items, up to 6.96 GB.</p></li>
+						</ol>
+					</div></div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="eclipse" aria-hidden="true"></div>
+			<div class="wrap phase">
+				<p class="phase-name">Keep what you use. <span class="light">Unkeep the rest.</span></p>
+				<p>The opposite of keeping things just in case.</p>
+			</div>
+			<div class="wrap foot-grid">
+				<div class="about">
+					<a class="brand" href="#top"><img src="icon.svg" alt="" width="24" height="24" /> Unkeep</a>
+					<p>A free Mac app that uninstalls apps completely and clears the files developers’ tools leave behind. Made by Ebn Sina.</p>
+				</div>
+				<nav aria-label="Product">
+					<h2>Product</h2>
+					<ul><li><a href="#try">Try it</a></li><li><a href="#for">Who it’s for</a></li><li><a href="#install">Install</a></li><li><a href="#free">Price</a></li><li><a href="#faq">Questions</a></li></ul>
+				</nav>
+				<nav aria-label="The app">
+					<h2>The app</h2>
+					<ul><li><a href="#app-apps">Apps</a></li><li><a href="#app-leftovers">Leftovers</a></li><li><a href="#app-developer">Developer</a></li><li><a href="#app-startup">Startup</a></li><li><a href="#app-disk">Disk map</a></li></ul>
+				</nav>
+				<nav aria-label="More">
+					<h2>More</h2>
+					<ul><li><a href="about.html">About</a></li><li><a href="https://github.com/ebnsina/unkeep">Source code</a></li><li><a href="https://github.com/ebnsina/unkeep/blob/main/CHANGELOG.md">What’s new</a></li><li><a href="https://github.com/ebnsina/unkeep/issues">Report a problem</a></li></ul>
+				</nav>
+			</div>
+			<div class="wrap legal">
+				<p>© 2026 Ebn Sina</p>
+				<p>No cookies and no tracking on this page.</p>
+				<button type="button" id="theme" aria-label="Light or dark"><svg class="i on-light"><use href="#moon" /></svg><svg class="i on-dark"><use href="#sun" /></svg></button>
+			</div>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>This page doesn’t exist | Unkeep</title>
+		<link rel="icon" href="/unkeep/icon.svg" type="image/svg+xml" />
+		<!-- Holds its own styles: it can be shown at any address, where a link to style.css would miss. -->
+		<style>
+			@font-face { font-family: 'Funnel Display'; src: url('/unkeep/fonts/funnel-display.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+			:root { color-scheme: light dark; }
+			:root[data-theme='light'] { color-scheme: light; }
+			:root[data-theme='dark'] { color-scheme: dark; }
+			body { display: grid; place-content: center; justify-items: center; gap: 0.75rem; min-height: 100dvh; margin: 0; padding: 1.5rem; box-sizing: border-box; background: light-dark(#fafafa, #0f1013); color: light-dark(#151618, #f2f2f3); font: 1rem/1.6 system-ui, sans-serif; text-align: center; }
+			p, h1 { margin: 0; }
+			.code, h1 { font-family: 'Funnel Display', system-ui, sans-serif; font-weight: 700; }
+			.code { color: light-dark(#175ee8, #6fa2ff); font-size: clamp(5rem, 16vw, 9rem); letter-spacing: -0.04em; line-height: 1; }
+			h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+			a { margin-top: 0.75rem; padding: 0.6rem 1.25rem; background: #175ee8; color: #fff; font-weight: 500; text-decoration: none; }
+		</style>
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem('unkeep-theme') ?? ''; } catch {}
+		</script>
+	</head>
+	<body>
+		<p class="code">404</p>
+		<h1>This page doesn’t exist</h1>
+		<p>The link may be old or mistyped.</p>
+		<a href="/unkeep/">Go to home</a>
+	</body>
+</html>

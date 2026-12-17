@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>About Unkeep: the Mac app for letting go</title>
+		<meta name="description" content="Who makes Unkeep, what its name means, how it avoids deleting the wrong thing, and how it keeps your files private." />
+		<link rel="canonical" href="https://ebnsina.github.io/unkeep/about.html" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Unkeep" />
+		<meta property="og:title" content="About Unkeep: the Mac app for letting go" />
+		<meta property="og:description" content="Who makes Unkeep, what its name means, how it avoids deleting the wrong thing, and how it keeps your files private." />
+		<meta property="og:url" content="https://ebnsina.github.io/unkeep/about.html" />
+		<meta property="og:image" content="https://ebnsina.github.io/unkeep/img/og.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12" />
+		<link rel="icon" href="icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="icon.png" />
+		<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="style.css" />
+		<script>
+			// Before anything is drawn, so a saved theme never flashes.
+			try {
+				const t = localStorage.getItem('unkeep-theme');
+				if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
+		<script src="script.js" defer></script>
+	</head>
+	<body>
+		<svg style="display: none">
+			<symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></symbol>
+			<symbol id="sun" viewBox="0 0 24 24"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></symbol>
+			<symbol id="menu-i" viewBox="0 0 24 24"><path d="M4 5L20 5"/><path d="M4 12L20 12"/><path d="M4 19L20 19"/></symbol>
+		</svg>
+
+		<a class="skip" href="#main">Skip to content</a>
+
+		<header class="head">
+			<div class="bar">
+				<a class="brand" href="./"><img src="icon.svg" alt="" width="26" height="26" /> Unkeep</a>
+				<nav class="nav" aria-label="Main"><a href="./#try">Try it</a><a href="./#app">The app</a><a href="./#for">Who it’s for</a><a href="./#install">Install</a><a href="./#faq">Questions</a></nav>
+				<a class="cta small" href="https://github.com/ebnsina/unkeep/releases/latest/download/Unkeep.dmg">Download</a>
+				<button type="button" class="menu-open" popovertarget="menu" aria-label="Menu"><svg class="i"><use href="#menu-i" /></svg></button>
+			</div>
+		</header>
+		<nav class="menu" id="menu" popover aria-label="Menu"><a href="./#try">Try it</a><a href="./#app">The app</a><a href="./#for">Who it’s for</a><a href="./#install">Install</a><a href="./#faq">Questions</a></nav>
+
+		<main id="main" tabindex="-1" class="page">
+			<div class="wrap prose">
+				<h1>A small app for <span class="light">letting go.</span></h1>
+				<p class="lede">Unkeep is a free Mac app made by Ebn Sina.</p>
+				<p>Deleting an app on a Mac looks finished when its icon is gone. The rest stays: gigabytes of data, settings, and sometimes a helper that still starts with the Mac. Developer tools do the same, with a build folder in every project. Unkeep is built around that second half. It finds what was left, says why it belongs there, and lets you decide.</p>
+				<h2>The name</h2>
+				<p>To unkeep something is to stop holding on to it. The app does that for files, and leaves the choice with you.</p>
+				<h2>Careful by design</h2>
+				<p>You see everything before it’s removed. Anything uncertain is left unselected, with the reason beside it. Apps, leftovers and your own files go to the Trash. Only files your tools make again are deleted right away.</p>
+				<h2>Privacy</h2>
+				<p>Unkeep makes no network connections. It has no account and no tracking, and what it reads stays on your Mac. It asks for Full Disk Access because macOS hides other apps’ files without it.</p>
+				<h2>Get in touch</h2>
+				<p>Found a problem, or want something added? <a href="https://github.com/ebnsina/unkeep/issues">Open an issue on GitHub</a>.</p>
+			</div>
+		</main>
+
+		<footer class="foot">
+			<div class="eclipse" aria-hidden="true"></div>
+			<div class="wrap phase">
+				<p class="phase-name">Keep what you use. <span class="light">Unkeep the rest.</span></p>
+				<p>The opposite of keeping things just in case.</p>
+			</div>
+			<div class="wrap foot-grid">
+				<div class="about">
+					<a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24" /> Unkeep</a>
+					<p>A free Mac app that uninstalls apps completely and clears the files developers’ tools leave behind. Made by Ebn Sina.</p>
+				</div>
+				<nav aria-label="Product">
+					<h2>Product</h2>
+					<ul><li><a href="./#try">Try it</a></li><li><a href="./#for">Who it’s for</a></li><li><a href="./#install">Install</a></li><li><a href="./#free">Price</a></li><li><a href="./#faq">Questions</a></li></ul>
+				</nav>
+				<nav aria-label="The app">
+					<h2>The app</h2>
+					<ul><li><a href="./#app-apps">Apps</a></li><li><a href="./#app-leftovers">Leftovers</a></li><li><a href="./#app-developer">Developer</a></li><li><a href="./#app-startup">Startup</a></li><li><a href="./#app-disk">Disk map</a></li></ul>
+				</nav>
+				<nav aria-label="More">
+					<h2>More</h2>
+					<ul><li><a href="about.html">About</a></li><li><a href="https://github.com/ebnsina/unkeep">Source code</a></li><li><a href="https://github.com/ebnsina/unkeep/blob/main/CHANGELOG.md">What’s new</a></li><li><a href="https://github.com/ebnsina/unkeep/issues">Report a problem</a></li></ul>
+				</nav>
+			</div>
+			<div class="wrap legal">
+				<p>© 2026 Ebn Sina</p>
+				<p>No cookies and no tracking on this page.</p>
+				<button type="button" id="theme" aria-label="Light or dark"><svg class="i on-light"><use href="#moon" /></svg><svg class="i on-dark"><use href="#sun" /></svg></button>
+			</div>
+		</footer>
+	</body>
+</html>
