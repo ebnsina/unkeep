@@ -4,6 +4,7 @@ import UnkeepCore
 struct AboutView: View {
   @SwiftUI.Environment(Store.self) private var store
   @State private var hasCopied = false
+  @AppStorage(Store.menuBarSetting) private var showsMenuBarItem = true
 
   private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
   private let command =
@@ -30,6 +31,9 @@ struct AboutView: View {
             if !store.hasFullDiskAccess {
               Button("Open Settings") { Store.openPrivacySettings() }.buttonStyle(QuietButton())
             }
+          }
+          AboutRow(symbol: "menubar.rectangle", title: "Menu bar", detail: "Free space and a quick scan, at the top of your screen.") {
+            Toggle("Show in the menu bar", isOn: $showsMenuBarItem).toggleStyle(.switch).labelsHidden()
           }
           AboutRow(
             symbol: "terminal", title: "The unkeep command", detail: "Paste this into Terminal once to turn it on."

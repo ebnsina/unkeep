@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Show or hide the menu bar item, from the About page or its own menu.
+
 ## 0.1.1 (Dec 17, 2026)
 
 - The Full Disk Access notice now gives each step, shows Unkeep in Finder and reopens it. It also says when Unkeep isn't in Applications.

@@ -12,7 +12,7 @@ Deleting an app from the Applications folder leaves its data, caches, settings a
 - **General:** app caches, logs, old installers, device backups and large files.
 - **Startup:** programs that start on their own, with broken ones first.
 - **Disk map:** what takes up space, folder by folder.
-- **Menu bar and command line:** free space at a glance, and every scan from the terminal.
+- **Menu bar and command line:** free space at a glance (hide it on the About page), and every scan from the terminal.
 
 No account, no telemetry, no network connections.
 
