@@ -6,6 +6,7 @@ typealias Environment = UnkeepCore.Environment
 
 @main struct UnkeepApp: App {
   @State private var store = Store()
+  @AppStorage(Store.menuBarSetting) private var showsMenuBarItem = true
 
   init() {
     // The Info.plist font setting skips .woff2 files, but registering them here works.
@@ -26,7 +27,7 @@ typealias Environment = UnkeepCore.Environment
       CommandGroup(replacing: .appInfo) { Button("About Unkeep") { store.page = .about } }
     }
 
-    MenuBarExtra {
+    MenuBarExtra(isInserted: $showsMenuBarItem) {
       MenuContent().environment(store)
     } label: {
       Image(systemName: "internaldrive")
@@ -38,6 +39,7 @@ typealias Environment = UnkeepCore.Environment
 private struct MenuContent: View {
   @SwiftUI.Environment(Store.self) private var store
   @SwiftUI.Environment(\.openWindow) private var openWindow
+  @AppStorage(Store.menuBarSetting) private var showsMenuBarItem = true
 
   private var isScanning: Bool {
     [.developer, .general].contains { store.cleanups[$0]?.phase == .scanning }
@@ -53,6 +55,7 @@ private struct MenuContent: View {
     Button("Quick scan") { Task { await store.quickScan() } }.disabled(isScanning)
     Divider()
     Button("Open Unkeep") { open(store.page) }
+    Button("Hide from menu bar") { showsMenuBarItem = false }
     Button("Quit Unkeep") { NSApp.terminate(nil) }.keyboardShortcut("q")
   }
 

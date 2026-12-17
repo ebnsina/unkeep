@@ -155,6 +155,9 @@ enum Page: String, CaseIterable, Identifiable {
     }
   }
 
+  /// The setting's name, shared by the menu bar item and the switch on the About page.
+  static let menuBarSetting = "showsMenuBarItem"
+
   static func openPrivacySettings() {
     NSWorkspace.shared.open(
       URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!)
