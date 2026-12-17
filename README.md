@@ -64,3 +64,7 @@ swift test
 `./scripts/release.sh` tests, then builds `dist/Unkeep.dmg` for Apple silicon and Intel. Attach it to a GitHub release; the website's Download button points to the latest one. Pushing changes in `site` to `main` publishes the website with GitHub Pages.
 
 The Timeless Sans font is licensed and not in the repository. Without it, the app uses the system font.
+
+## License
+
+[MIT](LICENSE). The bundled fonts keep their own license, the SIL Open Font License, included beside them.
