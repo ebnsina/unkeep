@@ -18,6 +18,7 @@ cp "$bin/UnkeepApp" "$app/Contents/MacOS/Unkeep"
 cp "$bin/UnkeepCLI" "$app/Contents/Helpers/unkeep"
 cp Sources/UnkeepApp/Fonts/* "$app/Contents/Resources/Fonts/"
 [[ "${UNKEEP_PUBLIC:-}" == 1 ]] && rm -f "$app/Contents/Resources/Fonts/"Timeless*
+cp LICENSE "$app/Contents/Resources/"
 cp scripts/Info.plist "$app/Contents/Info.plist"
 
 iconset="$(mktemp -d)/Unkeep.iconset"

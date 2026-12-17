@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (Dec 17, 2026)
 
 - The Full Disk Access notice now gives each step, shows Unkeep in Finder and reopens it. It also says when Unkeep isn't in Applications.
 - The app list starts at the top once sizes are measured.
+- The app includes its MIT license.
 
 ## 0.1.0 (Dec 17, 2026)
 
