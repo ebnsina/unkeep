@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The Full Disk Access notice now gives each step, shows Unkeep in Finder and reopens it. It also says when Unkeep isn't in Applications.
+- The app list starts at the top once sizes are measured.
+
 ## 0.1.0 (Dec 17, 2026)
 
 - Uninstall apps with everything they left behind.
