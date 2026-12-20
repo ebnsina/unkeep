@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (Dec 20, 2026)
 
 - Show or hide the menu bar item, from the About page or its own menu.
 
